@@ -4,6 +4,7 @@
 set -e
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 APP="${1:-$ROOT/_build/Mac/Underglass.app}"
+[ -d "/Applications/Underglass.app" ] && APP="/Applications/Underglass.app"
 SAVED="$HOME/Library/Containers/com.YourCompany.Underglass/Data/Library/Application Support/Epic/Underglass/Saved/Config/Mac"
 if [ -d "$SAVED" ]; then
   printf '[SystemSettings]\nr.DynamicGlobalIlluminationMethod=0\nr.ReflectionMethod=0\nr.Shadow.Virtual.Enable=0\nr.Nanite.Tessellation=0\nr.MotionBlurQuality=0\n' > "$SAVED/Engine.ini"
