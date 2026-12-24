@@ -118,9 +118,11 @@ def pencil(name, lines, seed):
     bc = T.mix(bc, T.col('6a5434'), np.clip(dirt * .5 + edge * (.4 + big * .5), 0, 1))
     im = Image.new('L', (W, H), 0); d = ImageDraw.Draw(im)
     font = None
-    for f in ('segoepr.ttf', 'Inkfree.ttf', 'comic.ttf'):
-        try: font = ImageFont.truetype('C:/Windows/Fonts/' + f, 96); break
-        except OSError: pass
+    for f in ('segoepr.ttf', 'Inkfree.ttf', 'comic.ttf', 'Comic Sans MS.ttf'):
+        for _d in ('C:/Windows/Fonts/', '/System/Library/Fonts/Supplemental/', '/Library/Fonts/'):
+            try: font = ImageFont.truetype(_d + f, 96); break
+            except OSError: pass
+        if font is not None: break
     for i, t in enumerate(lines):
         w = d.textlength(t, font=font); d.text(((W - w) / 2 + (i % 2) * 14 - 7, 90 + i * 170), t, font=font, fill=255)
     ink = np.asarray(im.rotate(1.6, Image.BICUBIC), np.float32) / 255 * (.55 + .45 * np.clip((fine - .2) * 2, 0, 1))

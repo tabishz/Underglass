@@ -8,7 +8,8 @@ from scipy.ndimage import gaussian_filter
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
 OUT = os.path.join(ROOT, 'Art', 'Export', 'village', 'tex')
 N = 1024
-FONT = 'C:/Windows/Fonts/'
+FONT_DIRS = ('C:/Windows/Fonts/', '/System/Library/Fonts/Supplemental/', '/Library/Fonts/')
+FONT_MAC = {'georgiab.ttf': 'Georgia Bold.ttf', 'georgiai.ttf': 'Georgia Italic.ttf', 'georgia.ttf': 'Georgia.ttf', 'timesbd.ttf': 'Times New Roman Bold.ttf', 'timesi.ttf': 'Times New Roman Italic.ttf'}
 rng = np.random.default_rng(1)
 
 def vn(cells, seed=None, n=N):
@@ -139,7 +140,11 @@ def paper_base(n, c=(226, 214, 186)):
     return base, fib
 
 def font(name, s):
-    return ImageFont.truetype(FONT + name, s)
+    for _d in FONT_DIRS:
+        for _n in (name, FONT_MAC.get(name, name)):
+            try: return ImageFont.truetype(_d + _n, s)
+            except OSError: pass
+    raise OSError('font not found: ' + name)
 
 def ctext(d, xy, s, f, fill):
     b = d.textbbox((0, 0), s, font=f)

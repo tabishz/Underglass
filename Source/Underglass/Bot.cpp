@@ -1,4 +1,8 @@
 #include "Bot.h"
+#if !PLATFORM_WINDOWS
+#define _popen popen
+#define _pclose pclose
+#endif
 #include "UGHud.h"
 #include "Engine/OverlapResult.h"
 #include "Jelly.h"

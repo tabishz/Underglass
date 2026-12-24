@@ -7,10 +7,11 @@ TILES = (__import__('os').environ.get('UG_SCRATCH','_scratch')+'/props/tiles')
 OUT = f'{ROOT}/Art/Preview/props'
 os.makedirs(OUT, exist_ok=True)
 man = json.load(open(f'{ROOT}/Art/Export/props/manifest.json'))
-try:
-    font = ImageFont.truetype('arial.ttf', 17)
-except OSError:
-    font = ImageFont.load_default()
+font = None
+for _p in ('arial.ttf', '/System/Library/Fonts/Supplemental/Arial.ttf', 'C:/Windows/Fonts/arial.ttf'):
+    try: font = ImageFont.truetype(_p, 17); break
+    except OSError: pass
+if font is None: font = ImageFont.load_default()
 names = [e for e in man if os.path.exists(f"{TILES}/{e['name']}.png")]
 for s in range((len(names) + 5) // 6):
     sheet = Image.new('RGB', (1280, 1440), (20, 20, 20))

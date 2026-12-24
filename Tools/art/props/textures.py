@@ -63,7 +63,14 @@ class Canvas:
 
     def text(self, x, y, s, size, face='georgia.ttf', track=0.0, v=255, maxw=None, stroke=0):
         while True:
-            f = ImageFont.truetype(f'C:/Windows/Fonts/{face}', int(size * 2))
+            f = None
+            _MAC = {'georgiab.ttf': 'Georgia Bold.ttf', 'georgiai.ttf': 'Georgia Italic.ttf', 'georgia.ttf': 'Georgia.ttf'}
+            for _d in ('C:/Windows/Fonts/', '/System/Library/Fonts/Supplemental/', '/Library/Fonts/'):
+                for _n in (face, _MAC.get(face, face)):
+                    try: f = ImageFont.truetype(_d + _n, int(size * 2)); break
+                    except OSError: pass
+                if f is not None: break
+            if f is None: raise OSError('font not found: ' + face)
             widths = [f.getlength(c) + track * 2 for c in s]
             total = sum(widths) - track * 2
             if maxw is None or total <= maxw * 2:

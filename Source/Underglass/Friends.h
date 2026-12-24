@@ -49,7 +49,7 @@ public:
 	AFriendAnts(); virtual void BeginPlay() override; virtual void Tick(float Dt) override;
 	UPROPERTY(EditAnywhere,BlueprintReadWrite) FVector Nest; UPROPERTY(EditAnywhere,BlueprintReadWrite) FVector Far; UPROPERTY(EditAnywhere,BlueprintReadWrite) FVector BridgeA; UPROPERTY(EditAnywhere,BlueprintReadWrite) FVector BridgeB;
 	int32 Trust=0,Bridge=0,Kicks=0,Tumbles=0,Carried=0,Bowled=0; float Ms=0,Sag=0; EUGTouch Last=EUGTouch::None; bool bBlocked=false,bHelped=false;
-	void Reset(int32 NewTrust);
+	void Reset(int32 NewTrust); using Super::Reset;
 	float CrumbDist()const;float TwigMoved()const{return Twig.IsValid()?FVector::Dist2D(Twig->GetActorLocation(),Block):-1.f;}
 private:
 	enum ES{Hide,Work,Tug,Argue,Lost,Greet,Scatter,Drum,Tumbled,Haul,Link,Fall,Gather,Climb,Flat,Gooed,Frozen,Return};

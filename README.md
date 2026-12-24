@@ -8,6 +8,8 @@
 
 Unzip, run `Underglass.exe`. No installer. Read [System requirements](#system-requirements) first.
 
+**Mac:** an unofficial native port (Apple silicon, M2 or later) is in [this fork's releases](../../releases/latest). Build steps and notes: [MACOS.md](MACOS.md).
+
 You're Pip. You're made of jelly, you're about as big as a hazelnut, and you've just decided to do a cannonball into the giant fountain at the end of the glasshouse.
 
 It's empty. So first you'll have to flood a potting bench, smash a very large glass bell and trick a stag beetle into fixing the plumbing, all before Wren gets home from school.

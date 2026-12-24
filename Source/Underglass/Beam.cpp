@@ -255,10 +255,10 @@ void ABeam::Act(float Dt)
 {
 	const FVector C=J->Com();const float R=50*J->Size;Clock+=Dt;
 	// room 1: the flame burns the thread and the door goes up
-	if(auto*c=Find("candle"))if(c->Done){if(!Flame->IsVisible()){Flame->SetVisibility(true);UGSound(this,TEXT("thud_paper"),c->P,.8f,1.8f);}const float f=1+.14f*FMath::Sin(Clock*13)+.09f*FMath::Sin(Clock*29);Flame->SetWorldScale3D(FVector(1,1,f));Flicker->SetIntensity(60*f);if(c->Charge>0)Door(0);}else Flicker->SetIntensity(0);
+	if(auto*c=Find("candle")){if(c->Done){if(!Flame->IsVisible()){Flame->SetVisibility(true);UGSound(this,TEXT("thud_paper"),c->P,.8f,1.8f);}const float f=1+.14f*FMath::Sin(Clock*13)+.09f*FMath::Sin(Clock*29);Flame->SetWorldScale3D(FVector(1,1,f));Flicker->SetIntensity(60*f);if(c->Charge>0)Door(0);}else Flicker->SetIntensity(0);}
 	// room 2: leaves come up while the bud is in the light, and sag back over six seconds
 	const FRecv*Bud=Find("bud");const float Was=StepL;StepL=FMath::Clamp(StepL+(Bud&&Bud->Done&&Bud->Lit?Dt/1.2f:-Dt/6.f),0.f,1.f);
-	if(StepL!=Was)for(int i=0;i<Leaves.Num();i++)if(auto*L=Cast<ALeaf>(Leaves[i]->GetOwner()))L->GrowTo=FMath::Max(.05f,FMath::Clamp(StepL*1.6f-i*.12f,0.f,1.f));
+	if(StepL!=Was){for(int i=0;i<Leaves.Num();i++)if(auto*L=Cast<ALeaf>(Leaves[i]->GetOwner()))L->GrowTo=FMath::Max(.05f,FMath::Clamp(StepL*1.6f-i*.12f,0.f,1.f));}
 	if(Was<=0&&StepL>0)UGSound(this,TEXT("leaf_brush"),Bud->P,1);
 	// the moth wakes, opens, and takes the air for a while
 	if(auto*m=Find("moth"))if(m->Done&&Wings.Num()==3){WakeT+=Dt;const float fly=FMath::SmoothStep(.8f,2.5f,WakeT);const FVector P=m->P+fly*FVector(150*FMath::Sin(WakeT*.9f),120*FMath::Cos(WakeT*1.3f),120+50*FMath::Sin(WakeT*2.1f));const float Fy=fly>0?WakeT*55:30;

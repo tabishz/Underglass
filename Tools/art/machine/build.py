@@ -1,7 +1,7 @@
 # Machine A parts. Authored in game units with UE axes (y is mirrored on the way out). Run: bash Tools/blender.sh Tools/art/machine/build.py
 import bpy,bmesh,math,random,os,json
 from mathutils import Vector,Matrix,noise
-ROOT=os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../..'));OUT=ROOT+'/Art/Export/machine';R=random.Random(7)
+ROOT=os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../..'));OUT=ROOT+'/Art/Export/machine';R=random.Random(7);os.makedirs(OUT,exist_ok=True)
 def B(p):return Vector((p[0],-p[1],p[2]))/100.0
 def mat(n):return bpy.data.materials.get(n) or bpy.data.materials.new(n)
 parts=[];cols=[]
