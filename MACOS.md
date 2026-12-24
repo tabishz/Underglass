@@ -100,9 +100,11 @@ by the linker; for local play remove quarantine if present
 Defaults (Epic scalability at your display's native resolution) are too much
 for a base M4. The settings that play well: 1920×1080, 70% internal resolution
 scale, scalability groups low, and Lumen GI/reflections, virtual shadow maps
-and Nanite tessellation off. `./play-mac.sh` applies the cvar half of that
-profile each launch (Unreal deletes the user `Engine.ini` after each run);
-the scalability half lives in
+and Nanite tessellation off. The cvar half is baked into Mac builds by
+`Config/Mac/MacEngine.ini` (a user-level `Engine.ini` is deleted by Unreal
+after each run, so launching the `.app` directly keeps the profile);
+`./play-mac.sh` still applies the same cvars for the editor/_build binary.
+The scalability half lives in
 `~/Library/Containers/com.YourCompany.Underglass/Data/Library/Application Support/Epic/Underglass/Saved/Config/Mac/GameUserSettings.ini`
 — or just set it in the game's own Settings menu (`Esc`), Sharpness → Faster
 included.
