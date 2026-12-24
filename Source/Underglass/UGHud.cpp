@@ -192,7 +192,7 @@ static void UGQuality(int32 Q)
 	static int32 Shown=2;if(Q==Shown)return;Shown=Q;const bool Lw=Q==0;const int32 A=Q==2?3:2,B=Q==2?3:Lw?1:2;
 	Scalability::FQualityLevels V=Scalability::GetQualityLevels();V.ViewDistanceQuality=A;V.GlobalIlluminationQuality=A;V.ReflectionQuality=A;V.TextureQuality=A;V.EffectsQuality=A;V.AntiAliasingQuality=B;V.ShadowQuality=B;V.PostProcessQuality=B;V.FoliageQuality=B;V.ShadingQuality=B;
 	if(auto*Gs=GEngine?GEngine->GetGameUserSettings():nullptr){Gs->SetViewDistanceQuality(A);Gs->SetGlobalIlluminationQuality(A);Gs->SetReflectionQuality(A);Gs->SetTextureQuality(A);Gs->SetVisualEffectQuality(A);Gs->SetAntiAliasingQuality(B);Gs->SetShadowQuality(B);Gs->SetPostProcessingQuality(B);Gs->SetFoliageQuality(B);Gs->SetShadingQuality(B);} // so that the engine does not put the old levels back
-	Scalability::SetQualityLevels(V);if(auto*Cv=IConsoleManager::Get().FindConsoleVariable(TEXT("r.Lumen.TranslucencyReflections.FrontLayer.Allow")))Cv->Set(1,ECVF_SetByGameSetting);
+	Scalability::SetQualityLevels(V);if(auto*Cv=IConsoleManager::Get().FindConsoleVariable(TEXT("r.Lumen.TranslucencyReflections.FrontLayer.Allow")))Cv->Set(PLATFORM_MAC?0:1,ECVF_SetByGameSetting); // off on Mac: front-layer translucency reflections are a major Metal cost
 }
 void AUGHud::Apply(UWorld*W){UGQuality(Quality);if(auto D=W->GetAudioDevice())D->SetTransientPrimaryVolume(Vol);if(auto*V=IConsoleManager::Get().FindConsoleVariable(TEXT("r.ScreenPercentage")))V->Set(Render*66.7f,ECVF_SetByGameSetting);
 	// the picture gives up a little sharpness before it gives up smoothness
