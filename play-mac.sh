@@ -9,4 +9,5 @@ SAVED="$HOME/Library/Containers/com.YourCompany.Underglass/Data/Library/Applicat
 if [ -d "$SAVED" ]; then
   printf '[SystemSettings]\nr.DynamicGlobalIlluminationMethod=0\nr.ReflectionMethod=0\nr.Shadow.Virtual.Enable=0\nr.Nanite.Tessellation=0\nr.MotionBlurQuality=0\n' > "$SAVED/Engine.ini"
 fi
-exec "$APP/Contents/MacOS/Underglass" -windowed -ResX=1920 -ResY=1080
+BIN=$(find "$APP/Contents/MacOS" -maxdepth 1 -type f -perm +111 | head -1)
+MTL_HUD_ENABLED=1 exec "$BIN" -windowed -ResX=1920 -ResY=1080
